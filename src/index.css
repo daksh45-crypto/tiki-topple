@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tiki-navy: #1a1a2e;
+  --color-tiki-orange: #FFA032;
+  --color-tiki-ocean: #16213e;
+  --color-tiki-toast: #E24B4A;
+  --font-body: '"DM Sans", Arial, sans-serif';
+  --font-display: '"Syne", Georgia, serif';
+}
+
+@layer base {
+  body {
+    @apply bg-tiki-navy text-white font-body m-0 p-0 overflow-hidden select-none;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-tiki-orange;
+  }
+}
+
+/* Base custom background layout */
+.tiki-bg {
+  background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(22, 33, 62, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.tiki-btn {
+  @apply bg-tiki-orange text-white px-6 py-2 rounded-full font-bold uppercase tracking-wider transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-tiki-orange/50;
+}
